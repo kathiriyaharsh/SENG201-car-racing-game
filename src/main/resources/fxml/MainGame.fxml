@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #f0f8ff;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team092.gui.MainGameController">
+    <top>
+        <VBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
+            <children>
+                <Label text="Car Racing Game" textAlignment="CENTER">
+                    <font>
+                        <Font name="System Bold" size="28.0" />
+                    </font>
+                </Label>
+                <HBox alignment="CENTER" spacing="30.0">
+                    <children>
+                        <Label fx:id="playerNameLabel" style="-fx-background-color: #4682b4; -fx-text-fill: white; -fx-padding: 5 10; -fx-background-radius: 5;" text="Player: John">
+                            <font>
+                                <Font name="System Bold" size="17.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="moneyLabel" style="-fx-background-color: #228b22; -fx-text-fill: white; -fx-padding: 5 10; -fx-background-radius: 5;" text="Money: $50000.00">
+                            <font>
+                                <Font name="System Bold" size="17.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="seasonInfoLabel" style="-fx-background-color: #d2691e; -fx-text-fill: white; -fx-padding: 5 10; -fx-background-radius: 5;" text="Season: 0/10 races remaining">
+                            <font>
+                                <Font name="System Bold" size="17.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="5.0" />
+                    </VBox.margin>
+                </HBox>
+            </children>
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </BorderPane.margin>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="mainTabPane" style="-fx-background-color: #f0f8ff;" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <tabs>
+                <Tab fx:id="shopTab" text="Shop">
+                    <content>
+                        <BorderPane>
+                            <center>
+                                <HBox spacing="100.0" BorderPane.alignment="CENTER">
+                                    <children>
+                                        <VBox spacing="10.0">
+                                            <children>
+                                                <Label text="Cars">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <GridPane fx:id="shopCarsGrid" hgap="10.0" prefHeight="251.0" prefWidth="365.0" vgap="10.0">
+                                                    <columnConstraints>
+                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                    </columnConstraints>
+                                                    <rowConstraints>
+                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                    </rowConstraints>
+                                                    <children>
+                                                        <!-- Car buttons will be added programmatically -->
+                                                    </children>
+                                                </GridPane>
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="10.0">
+                                            <children>
+                                                <Label text="Item Details">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="shopItemDetailsLabel" alignment="TOP_LEFT" prefHeight="200.0" prefWidth="250.0" style="-fx-border-color: #4682b4; -fx-border-radius: 5; -fx-background-color: white; -fx-padding: 10;" wrapText="true" />
+                                                <HBox alignment="CENTER" spacing="10.0">
+                                                    <children>
+                                                        <Button fx:id="buyButton" mnemonicParsing="false" onAction="#handleBuy" prefWidth="120.0" style="-fx-background-color: #228b22; -fx-text-fill: white; -fx-font-weight: bold;" text="Buy">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Button>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                    <padding>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                    </padding>
+                                </HBox>
+                            </center>
+                        </BorderPane>
+                    </content>
+                </Tab>
+                <Tab fx:id="garageTab" text="Garage">
+                    <content>
+                        <BorderPane>
+                            <center>
+                                <HBox spacing="105.0" BorderPane.alignment="CENTER">
+                                    <children>
+                                        <VBox spacing="10.0">
+                                            <children>
+                                                <Label text="Your Cars">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <GridPane fx:id="garageCarsGrid" hgap="10.0" prefHeight="251.0" prefWidth="358.0" vgap="10.0">
+                                                    <columnConstraints>
+                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                    </columnConstraints>
+                                                    <rowConstraints>
+                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                    </rowConstraints>
+                                                    <children>
+                                                        <!-- Car buttons will be added programmatically -->
+                                                    </children>
+                                                </GridPane>
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="10.0">
+                                            <children>
+                                                <Label text="Item Details">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="garageItemDetailsLabel" alignment="TOP_LEFT" prefHeight="200.0" prefWidth="250.0" style="-fx-border-color: #4682b4; -fx-border-radius: 5; -fx-background-color: white; -fx-padding: 10;" wrapText="true">
+                                       <VBox.margin>
+                                          <Insets bottom="10.0" />
+                                       </VBox.margin></Label>
+                                                <HBox alignment="CENTER" spacing="10.0">
+                                                    <children>
+                                                        <Button fx:id="selectCarButton" mnemonicParsing="false" onAction="#handleSelectCar" prefWidth="120.0" style="-fx-background-color: #4682b4; -fx-text-fill: white; -fx-font-weight: bold;" text="Select Car">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Button>
+                                                        <Button fx:id="sellButton" mnemonicParsing="false" onAction="#handleSell" prefWidth="120.0" style="-fx-background-color: #d2691e; -fx-text-fill: white; -fx-font-weight: bold;" text="Sell">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Button>
+                                                    </children>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                                </HBox>
+                                                  <Button fx:id="repairButton" mnemonicParsing="false" onAction="#handleRepair" prefWidth="120.0" style="-fx-background-color: #228b22; -fx-text-fill: white; -fx-font-weight: bold;" text="Repair">
+                                                      <font>
+                                                          <Font size="14.0" />
+                                                      </font>
+                                       <VBox.margin>
+                                          <Insets left="64.0" top="10.0" />
+                                       </VBox.margin>
+                                                  </Button>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                    <padding>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                    </padding>
+                                </HBox>
+                            </center>
+                        </BorderPane>
+                    </content>
+                </Tab>
+                <Tab fx:id="racesTab" text="Races">
+                    <content>
+                        <BorderPane>
+                            <center>
+                                <HBox spacing="20.0" BorderPane.alignment="CENTER">
+                                    <children>
+                                        <VBox prefWidth="250.0" spacing="10.0">
+                                            <children>
+                                                <Label text="Available Races">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <ListView fx:id="racesListView" prefHeight="251.0" prefWidth="244.0" style="-fx-background-radius: 5; -fx-border-color: #4682b4; -fx-border-radius: 5;" />
+                                            </children>
+                                        </VBox>
+                                        <VBox prefWidth="250.0" spacing="10.0">
+                                            <children>
+                                                <Label text="Available Routes">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <ListView fx:id="routesListView" prefHeight="250.0" prefWidth="200.0" style="-fx-background-radius: 5; -fx-border-color: #4682b4; -fx-border-radius: 5;" />
+                                            </children>
+                                        </VBox>
+                                        <VBox prefHeight="302.0" prefWidth="200.0" spacing="10.0">
+                                            <children>
+                                                <Label text="Race Details">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="raceDetailsLabel" alignment="TOP_LEFT" prefHeight="100.0" prefWidth="250.0" style="-fx-border-color: #4682b4; -fx-border-radius: 5; -fx-background-color: white; -fx-padding: 10;" wrapText="true" />
+                                                <Label text="Route Details">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="routeDetailsLabel" alignment="TOP_LEFT" prefHeight="100.0" prefWidth="250.0" style="-fx-border-color: #4682b4; -fx-border-radius: 5; -fx-background-color: white; -fx-padding: 10;" wrapText="true" />
+                                                <HBox alignment="CENTER" spacing="10.0">
+                                                    <children>
+                                                        <Button fx:id="startRaceButton" mnemonicParsing="false" onAction="#handleStartRace" prefWidth="120.0" style="-fx-background-color: #d2691e; -fx-text-fill: white; -fx-font-weight: bold;" text="Start Race">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Button>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                    <padding>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                    </padding>
+                                </HBox>
+                            </center>
+                        </BorderPane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom>
+        <VBox BorderPane.alignment="CENTER">
+            <children>
+                <Label text="Game Log">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <TextArea fx:id="gameLogTextArea" editable="false" prefHeight="100.0" style="-fx-border-color: #4682b4; -fx-border-radius: 5; -fx-background-radius: 5;" wrapText="true" />
+            </children>
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </BorderPane.margin>
+        </VBox>
+    </bottom>
+</BorderPane>

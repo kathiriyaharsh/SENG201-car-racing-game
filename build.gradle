@@ -5,10 +5,10 @@ plugins {
     id 'jacoco'
 }
 
-archivesBaseName = 'seng201_team0'
-group = 'seng201.team0'
+archivesBaseName = 'hka104_CrossCountryRacingGame'
+group = 'seng201.team092'
 version = '1.0-SNAPSHOT'
-mainClassName = 'seng201.team0.App'
+mainClassName = 'seng201.team092.App'
 
 def javaVersion = '21'
 def javafxVersion = '21.0.2'
@@ -54,6 +54,7 @@ test {
 }
 
 jar {
+    archiveVersion.set('')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
     manifest {
@@ -70,6 +71,7 @@ jacoco {
 }
 
 jacocoTestReport {
+    dependsOn startScripts
     executionData fileTree(project.rootDir) {
         include '**/*.exec'
     }

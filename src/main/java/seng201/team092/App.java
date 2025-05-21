@@ -1,17 +1,21 @@
-package seng201.team0;
+package seng201.team092;
 
-import seng201.team0.gui.MainWindow;
+import seng201.team092.gui.MainWindow;
 
 /**
  * Default entry point class
- * @author seng201 teaching team
+ * @author Harsh Kathiirya
  */
 public class App {
 
     /**
+     * Creates a new instance of App.
+     */
+    public App() {
+        //Present only to provide Javadoc and avoid warnings
+    }
+    /**
      * Entry point which runs the javaFX application
-     * Due to how JavaFX works we must call MainWindow.launchWrapper() from here,
-     * trying to run MainWindow itself will cause an error
      * @param args program arguments from command line
      */
     public static void main(String[] args) {
